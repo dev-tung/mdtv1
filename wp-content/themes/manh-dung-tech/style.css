@@ -107,6 +107,10 @@ textarea {
   text-align: center;
 }
 
+.section-heading .lead {
+  margin-top: 12px;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -590,6 +594,7 @@ p {
 .category-grid,
 .service-grid,
 .card-grid,
+.project-grid,
 .process-grid,
 .faq-grid,
 .benefit-grid {
@@ -600,6 +605,7 @@ p {
 .category-card,
 .service-card,
 .card,
+.project-card,
 .process-card,
 .benefit-card {
   position: relative;
@@ -626,6 +632,7 @@ p {
 .category-card:hover,
 .service-card:hover,
 .card:hover,
+.project-card:hover,
 .process-card:hover {
   transform: translateY(-4px);
   border-color: #c8c9f5;
@@ -692,6 +699,40 @@ p {
 
 .card-link:hover::after {
   transform: translateX(4px);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 240px;
+  background: linear-gradient(145deg, #ffffff 0%, #f7f7fc 72%, #eef0ff 100%);
+}
+
+.project-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.project-card h3 {
+  margin-top: 20px;
+}
+
+.project-card p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.project-card .card-link {
+  margin-top: auto;
+  padding-top: 20px;
 }
 
 .service-card {
@@ -1414,6 +1455,7 @@ p {
 
   .category-grid,
   .card-grid,
+  .project-grid,
   .benefit-grid,
   .faq-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1568,6 +1610,10 @@ p {
   }
 
   .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .project-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
