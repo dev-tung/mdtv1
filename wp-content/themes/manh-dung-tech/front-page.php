@@ -32,33 +32,46 @@
             <div class="section-heading center">
                 <p class="eyebrow">Dự án tiêu biểu</p>
                 <h2>Một số dự án đã thực hiện</h2>
-                <p class="lead">Khám phá các website thuộc nhiều lĩnh vực, từ giáo dục và ô tô đến du lịch và trang trí sự kiện.</p>
+                <p class="lead">Khám phá các website thuộc nhiều lĩnh vực, từ giáo dục và ô tô đến du lịch, trang trí sự kiện và thể thao.</p>
             </div>
-            <div class="project-grid">
-                <article class="project-card">
-                    <span class="project-type">Giáo dục</span>
-                    <h3>British University Vietnam</h3>
-                    <p>Website trường đại học giới thiệu chương trình đào tạo, thông tin tuyển sinh và các hoạt động của BUV.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://buv.edu.vn/vi'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
-                </article>
-                <article class="project-card">
-                    <span class="project-type">Ô tô</span>
-                    <h3>VinFast</h3>
-                    <p>Website thương hiệu ô tô, cung cấp thông tin về các dòng xe và sản phẩm của VinFast.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://vinfastauto.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
-                </article>
-                <article class="project-card">
-                    <span class="project-type">Du lịch</span>
-                    <h3>Victory Era Travel</h3>
-                    <p>Website du lịch giới thiệu các điểm đến và nội dung khám phá những vùng miền tại Việt Nam.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://victoryeratravel.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
-                </article>
-                <article class="project-card">
-                    <span class="project-type">Trang trí sự kiện</span>
-                    <h3>EMSUNDECOR</h3>
-                    <p>Website giới thiệu các mẫu trang trí sinh nhật và sản phẩm decor cho những dịp đặc biệt.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://emsundecor.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
-                </article>
+            <div class="project-slider">
+                <div class="project-grid" id="project-track" role="region" aria-label="Danh sách dự án tiêu biểu" tabindex="0">
+                    <article class="project-card">
+                        <span class="project-type">Giáo dục</span>
+                        <h3>British University Vietnam</h3>
+                        <p>Website trường đại học giới thiệu chương trình đào tạo, thông tin tuyển sinh và các hoạt động của BUV.</p>
+                        <a class="card-link" href="<?php echo esc_url('https://buv.edu.vn/vi'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-type">Ô tô</span>
+                        <h3>VinFast</h3>
+                        <p>Website thương hiệu ô tô, cung cấp thông tin về các dòng xe và sản phẩm của VinFast.</p>
+                        <a class="card-link" href="<?php echo esc_url('https://vinfastauto.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-type">Du lịch</span>
+                        <h3>Victory Era Travel</h3>
+                        <p>Website du lịch giới thiệu các điểm đến và nội dung khám phá những vùng miền tại Việt Nam.</p>
+                        <a class="card-link" href="<?php echo esc_url('https://victoryeratravel.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-type">Trang trí sự kiện</span>
+                        <h3>EMSUNDECOR</h3>
+                        <p>Website giới thiệu các mẫu trang trí sinh nhật và sản phẩm decor cho những dịp đặc biệt.</p>
+                        <a class="card-link" href="<?php echo esc_url('https://emsundecor.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                    </article>
+                    <article class="project-card">
+                        <span class="project-type">Thể thao</span>
+                        <h3>Manh Dung Badminton Shop</h3>
+                        <p>Cửa hàng trực tuyến chuyên vợt, giày, túi và phụ kiện cầu lông từ các thương hiệu Yonex, Victor và Li-Ning.</p>
+                        <a class="card-link" href="<?php echo esc_url('https://manhdungsports.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                    </article>
+                </div>
+                <div class="project-slider-controls" role="group" aria-label="Điều khiển dự án">
+                    <button class="project-slider-arrow" type="button" data-project-direction="prev" aria-label="Dự án trước" aria-controls="project-track" disabled><span aria-hidden="true">←</span></button>
+                    <button class="project-slider-arrow project-slider-toggle" type="button" data-project-toggle aria-label="Tạm dừng tự động chuyển dự án" aria-controls="project-track" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+                    <button class="project-slider-arrow" type="button" data-project-direction="next" aria-label="Dự án tiếp theo" aria-controls="project-track"><span aria-hidden="true">→</span></button>
+                </div>
             </div>
         </div>
     </section>

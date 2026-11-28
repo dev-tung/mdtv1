@@ -69,6 +69,114 @@
     });
   }
 
+  document.querySelectorAll('.project-slider').forEach(function (slider) {
+    var track = slider.querySelector('.project-grid');
+    var previous = slider.querySelector('[data-project-direction="prev"]');
+    var next = slider.querySelector('[data-project-direction="next"]');
+    var toggle = slider.querySelector('[data-project-toggle]');
+
+    if (!track || !previous || !next || !toggle) {
+      return;
+    }
+
+    var toggleIcon = toggle.querySelector('span');
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var userPaused = prefersReducedMotion.matches;
+    var autoplayTimer = null;
+
+    var updateControls = function () {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = maxScroll <= 1 || track.scrollLeft >= maxScroll - 1;
+    };
+
+    var updateToggle = function () {
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      toggle.setAttribute('aria-label', userPaused ? 'Tiếp tục tự động chuyển dự án' : 'Tạm dừng tự động chuyển dự án');
+      toggleIcon.textContent = userPaused ? '▶' : 'Ⅱ';
+    };
+
+    var scrollByCard = function (direction) {
+      var card = track.querySelector('.project-card');
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      var distance = card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+      var behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
+      track.scrollBy({ left: direction * distance, behavior: behavior });
+    };
+
+    var stopAutoplay = function () {
+      if (autoplayTimer !== null) {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    };
+
+    var startAutoplay = function () {
+      stopAutoplay();
+
+      if (userPaused || document.hidden || slider.matches(':hover') || slider.contains(document.activeElement)) {
+        return;
+      }
+
+      autoplayTimer = window.setInterval(function () {
+        var maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 1) {
+          return;
+        }
+
+        if (track.scrollLeft >= maxScroll - 1) {
+          track.scrollTo({
+            left: 0,
+            behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+          });
+        } else {
+          scrollByCard(1);
+        }
+      }, 5000);
+    };
+
+    previous.addEventListener('click', function () {
+      scrollByCard(-1);
+    });
+
+    next.addEventListener('click', function () {
+      scrollByCard(1);
+    });
+
+    track.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls);
+    toggle.addEventListener('click', function () {
+      userPaused = !userPaused;
+      updateToggle();
+      startAutoplay();
+    });
+
+    slider.addEventListener('mouseenter', stopAutoplay);
+    slider.addEventListener('mouseleave', startAutoplay);
+    slider.addEventListener('focusin', stopAutoplay);
+    slider.addEventListener('focusout', function (event) {
+      if (!event.relatedTarget || !slider.contains(event.relatedTarget)) {
+        startAutoplay();
+      }
+    });
+
+    track.addEventListener('pointerdown', stopAutoplay);
+    track.addEventListener('pointerup', function () {
+      window.setTimeout(startAutoplay, 1000);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopAutoplay();
+      } else {
+        startAutoplay();
+      }
+    });
+
+    updateControls();
+    updateToggle();
+    startAutoplay();
+  });
+
   document.querySelectorAll('.accordion-trigger').forEach(function (trigger) {
     trigger.addEventListener('click', function () {
       var expanded = trigger.getAttribute('aria-expanded') === 'true';

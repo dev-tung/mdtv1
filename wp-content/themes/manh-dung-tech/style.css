@@ -3,7 +3,7 @@ Theme Name: Manh Dung Tech
 Theme URI: https://manhdungtech.io.vn
 Author: Manh Dung Tech
 Description: Theme doanh nghiệp chuyên phục vụ dịch vụ website và phần mềm.
-Version: 1.1.4
+Version: 1.1.7
 Text Domain: manh-dung-tech
 */
 
@@ -594,7 +594,6 @@ p {
 .category-grid,
 .service-grid,
 .card-grid,
-.project-grid,
 .process-grid,
 .faq-grid,
 .benefit-grid {
@@ -705,8 +704,61 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  flex: 0 0 88%;
   min-height: 240px;
   background: linear-gradient(145deg, #ffffff 0%, #f7f7fc 72%, #eef0ff 100%);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.project-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.project-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.project-slider-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.project-slider-arrow {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.project-slider-arrow:hover:not(:disabled) {
+  color: var(--secondary);
+  background: #fff;
+}
+
+.project-slider-arrow:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.project-slider-toggle {
+  font-size: 16px;
 }
 
 .project-showcase {
@@ -1480,7 +1532,6 @@ p {
 
   .category-grid,
   .card-grid,
-  .project-grid,
   .benefit-grid,
   .faq-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1638,17 +1689,29 @@ p {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .project-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .footer-main {
     grid-template-columns: 2fr 1fr 1fr 1fr;
   }
 }
 
+@media (min-width: 768px) {
+  .project-card {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-card {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
+    scroll-behavior: auto;
+  }
+
+  .project-grid {
     scroll-behavior: auto;
   }
 
