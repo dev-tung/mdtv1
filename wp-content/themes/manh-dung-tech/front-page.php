@@ -27,6 +27,42 @@
         </div>
     </section>
 
+    <section class="section project-showcase" id="du-an">
+        <div class="container">
+            <div class="section-heading center">
+                <p class="eyebrow">Dự án tiêu biểu</p>
+                <h2>Một số dự án đã thực hiện</h2>
+                <p class="lead">Khám phá các website thuộc nhiều lĩnh vực, từ giáo dục và ô tô đến du lịch và trang trí sự kiện.</p>
+            </div>
+            <div class="project-grid">
+                <article class="project-card">
+                    <span class="project-type">Giáo dục</span>
+                    <h3>British University Vietnam</h3>
+                    <p>Website trường đại học giới thiệu chương trình đào tạo, thông tin tuyển sinh và các hoạt động của BUV.</p>
+                    <a class="card-link" href="<?php echo esc_url('https://buv.edu.vn/vi'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                </article>
+                <article class="project-card">
+                    <span class="project-type">Ô tô</span>
+                    <h3>VinFast</h3>
+                    <p>Website thương hiệu ô tô, cung cấp thông tin về các dòng xe và sản phẩm của VinFast.</p>
+                    <a class="card-link" href="<?php echo esc_url('https://vinfastauto.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                </article>
+                <article class="project-card">
+                    <span class="project-type">Du lịch</span>
+                    <h3>Victory Era Travel</h3>
+                    <p>Website du lịch giới thiệu các điểm đến và nội dung khám phá những vùng miền tại Việt Nam.</p>
+                    <a class="card-link" href="<?php echo esc_url('https://victoryeratravel.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                </article>
+                <article class="project-card">
+                    <span class="project-type">Trang trí sự kiện</span>
+                    <h3>EMSUNDECOR</h3>
+                    <p>Website giới thiệu các mẫu trang trí sinh nhật và sản phẩm decor cho những dịp đặc biệt.</p>
+                    <a class="card-link" href="<?php echo esc_url('https://emsundecor.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <section class="section" id="danh-muc">
         <div class="container">
             <div class="section-heading center">
@@ -206,42 +242,6 @@
                     <div class="process-number">06</div>
                     <h3>Hỗ trợ</h3>
                     <p>Chăm sóc, cập nhật và nâng cấp website theo nhu cầu và chính sách đã xác nhận.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="du-an">
-        <div class="container">
-            <div class="section-heading center">
-                <p class="eyebrow">Dự án tiêu biểu</p>
-                <h2>Một số dự án đã thực hiện</h2>
-                <p class="lead">Khám phá các website thuộc nhiều lĩnh vực, từ giáo dục và ô tô đến du lịch và trang trí sự kiện.</p>
-            </div>
-            <div class="project-grid">
-                <article class="project-card">
-                    <span class="project-type">Giáo dục</span>
-                    <h3>British University Vietnam</h3>
-                    <p>Website trường đại học giới thiệu chương trình đào tạo, thông tin tuyển sinh và các hoạt động của BUV.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://buv.edu.vn/vi'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
-                </article>
-                <article class="project-card">
-                    <span class="project-type">Ô tô</span>
-                    <h3>VinFast</h3>
-                    <p>Website thương hiệu ô tô, cung cấp thông tin về các dòng xe và sản phẩm của VinFast.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://vinfastauto.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
-                </article>
-                <article class="project-card">
-                    <span class="project-type">Du lịch</span>
-                    <h3>Victory Era Travel</h3>
-                    <p>Website du lịch giới thiệu các điểm đến và nội dung khám phá những vùng miền tại Việt Nam.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://victoryeratravel.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
-                </article>
-                <article class="project-card">
-                    <span class="project-type">Trang trí sự kiện</span>
-                    <h3>EMSUNDECOR</h3>
-                    <p>Website giới thiệu các mẫu trang trí sinh nhật và sản phẩm decor cho những dịp đặc biệt.</p>
-                    <a class="card-link" href="<?php echo esc_url('https://emsundecor.com/'); ?>" target="_blank" rel="noopener noreferrer">Truy cập website</a>
                 </article>
             </div>
         </div>

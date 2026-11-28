@@ -80,11 +80,57 @@ function mdt_brand()
     <?php
 }
 
+function mdt_primary_menu_items($items, $args)
+{
+    if (empty($args->theme_location) || $args->theme_location !== 'primary') {
+        return $items;
+    }
+
+    $hidden_paths = array('/ve-chung-toi', '/tin-tuc');
+    $items = array_values(array_filter($items, function ($item) use ($hidden_paths) {
+        $path = untrailingslashit((string) wp_parse_url($item->url, PHP_URL_PATH));
+        return !in_array($path, $hidden_paths, true);
+    }));
+
+    $project_url = home_url('/#du-an');
+    foreach ($items as $item) {
+        if (isset($item->url) && $item->url === $project_url) {
+            return $items;
+        }
+    }
+
+    $project_item = (object) array(
+        'ID' => 0,
+        'db_id' => 0,
+        'menu_item_parent' => 0,
+        'object_id' => 0,
+        'object' => 'custom',
+        'type' => 'custom',
+        'type_label' => __('Custom Link', 'manh-dung-tech'),
+        'title' => __('Dự án', 'manh-dung-tech'),
+        'url' => $project_url,
+        'target' => '',
+        'attr_title' => '',
+        'description' => '',
+        'classes' => array('menu-item', 'menu-item-type-custom', 'menu-item-object-custom', 'menu-item-project'),
+        'xfn' => '',
+        'current' => false,
+        'current_item_ancestor' => false,
+        'current_item_parent' => false,
+        'menu_order' => 1,
+    );
+
+    array_splice($items, 1, 0, array($project_item));
+    return $items;
+}
+add_filter('wp_nav_menu_objects', 'mdt_primary_menu_items', 10, 2);
+
 function mdt_menu_fallback()
 {
     ?>
     <ul class="menu">
         <li><a href="<?php echo esc_url(home_url('/')); ?>">Trang chủ</a></li>
+        <li><a href="<?php echo esc_url(home_url('/#du-an')); ?>">Dự án</a></li>
         <li><a href="<?php echo esc_url(home_url('/website-templates/')); ?>">Mẫu website</a></li>
         <li><a href="<?php echo esc_url(home_url('/thiet-ke-website-theo-yeu-cau/')); ?>">Thiết kế website</a></li>
         <li class="menu-item-has-children">
@@ -94,8 +140,6 @@ function mdt_menu_fallback()
                 <li><a href="<?php echo esc_url(home_url('/bang-gia-dich-vu-cham-soc/')); ?>">Bảng giá chăm sóc website</a></li>
             </ul>
         </li>
-        <li><a href="<?php echo esc_url(home_url('/ve-chung-toi/')); ?>">Giới thiệu</a></li>
-        <li><a href="<?php echo esc_url(home_url('/tin-tuc/')); ?>">Tin tức</a></li>
         <li><a href="<?php echo esc_url(home_url('/lien-he/')); ?>">Liên hệ</a></li>
     </ul>
     <?php

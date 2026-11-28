@@ -3,7 +3,7 @@ Theme Name: Manh Dung Tech
 Theme URI: https://manhdungtech.io.vn
 Author: Manh Dung Tech
 Description: Theme doanh nghiệp chuyên phục vụ dịch vụ website và phần mềm.
-Version: 1.1.2
+Version: 1.1.4
 Text Domain: manh-dung-tech
 */
 
@@ -707,6 +707,23 @@ p {
   align-items: flex-start;
   min-height: 240px;
   background: linear-gradient(145deg, #ffffff 0%, #f7f7fc 72%, #eef0ff 100%);
+}
+
+.project-showcase {
+  scroll-margin-top: 96px;
+  background: linear-gradient(120deg, #211b4b 0%, #37306d 58%, #4546c3 100%);
+}
+
+.project-showcase h2 {
+  color: #fff;
+}
+
+.project-showcase .eyebrow {
+  color: #d6d5ff;
+}
+
+.project-showcase .lead {
+  color: #e0dfef;
 }
 
 .project-type {
