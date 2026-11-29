@@ -72,8 +72,7 @@ function mdt_brand()
     ?>
     <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
-            <path d="M5 18V8l7-4 7 4v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9 18v-6h6v6M8 8h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.5 17V7l4.25 5 4.25-5v10M14 7h2.5a5 5 0 0 1 0 10H14z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
     </span>
     <span>MANH DUNG <strong class="brand-accent">TECH</strong></span>
